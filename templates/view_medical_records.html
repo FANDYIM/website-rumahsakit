@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lihat Rekam Medis</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Lihat Rekam Medis</h1>
+        <form method="POST" class="mb-4">
+            <div class="form-group">
+                <label for="patient_name">Nama Pasien</label>
+                <input type="text" class="form-control" id="patient_name" name="patient_name" required>
+            </div>
+            <div class="form-group">
+                <label for="doctor_name">Nama Dokter</label>
+                <input type="text" class="form-control" id="doctor_name" name="doctor_name" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Cari</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-warning">
+                    {% for category, message in messages %}
+                        <div>{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if records %}
+            <h2>Rekam Medis Ditemukan</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Pasien</th>
+                        <th>Jenis Kelamin Pasien</th>
+                        <th>Nomor Telepon Pasien</th>
+                        <th>Nama Dokter</th>
+                        <th>Jenis Kelamin Dokter</th>
+                        <th>Penyakit</th>
+                        <th>Jenis Layanan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.patient_name }}</td>
+                        <td>{{ record.patient_gender }}</td>
+                        <td>{{ record.patient_phone }}</td>
+                        <td>{{ record.doctor_name }}</td>
+                        <td>{{ record.doctor_gender }}</td>
+                        <td>{{ record.disease }}</td>
+                        <td>{{ record.service_type }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+        <!-- Back Button -->
+        <a href="{{ url_for('landing') }}" class="btn btn-secondary mt-4">Kembali ke Halaman Utama</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
